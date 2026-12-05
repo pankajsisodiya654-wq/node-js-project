@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Management Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Section -->
+    <div class="auth-container" id="loginSection">
+        <h2>Notes Manager</h2>
+        <p>Login to manage your notes</p>
+
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Don't have an account?
+            <a href="#" id="showRegister">Register</a>
+        </p>
+    </div>
+
+    <!-- Registration Section -->
+    <div class="auth-container hidden" id="registerSection">
+        <h2>Create Account</h2>
+        <p>Register to get started</p>
+
+        <form id="registerForm">
+            <input type="text" id="registerName" placeholder="Full Name" required>
+            <input type="email" id="registerEmail" placeholder="Email" required>
+            <input type="password" id="registerPassword" placeholder="Password" minlength="6" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Already have an account?
+            <a href="#" id="showLogin">Login</a>
+        </p>
+    </div>
+
+    <!-- Notes Dashboard -->
+    <div id="dashboardSection" class="hidden">
+
+        <header>
+            <h2>Notes Manager</h2>
+            <button id="logoutBtn">Logout</button>
+        </header>
+
+        <main>
+            <div class="dashboard-heading">
+                <div>
+                    <h1>My Notes</h1>
+                    <p>Manage all your notes in one place.</p>
+                </div>
+                <button id="addNoteBtn">+ Add Note</button>
+            </div>
+
+            <!-- Search -->
+            <input type="text" id="searchInput" placeholder="Search notes...">
+
+            <!-- Add or Edit Note -->
+            <div id="noteFormContainer" class="hidden">
+                <h3 id="formHeading">Add New Note</h3>
+
+                <form id="noteForm">
+                    <input type="text" id="noteTitle" placeholder="Note Title" required>
+                    <textarea id="noteContent" placeholder="Write your note..." required></textarea>
+
+                    <button type="submit" id="saveNoteBtn">Save Note</button>
+                    <button type="button" id="cancelNoteBtn">Cancel</button>
+                </form>
+            </div>
+
+            <!-- Notes List -->
+            <div id="notesContainer"></div>
+
+            <p id="emptyMessage" class="hidden">
+                No notes found. Add your first note!
+            </p>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
